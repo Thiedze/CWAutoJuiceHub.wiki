@@ -1,4 +1,4 @@
-![cwautojuicehub_overview](https://github.com/user-attachments/assets/c5d16ac5-8cfa-41a1-b5e9-cb10d3d274d2)
+![cwautojuicehub_overview](https://github.com/user-attachments/assets/f2e4a719-2f1c-4934-8aae-5e3484963873)
 
 # brainstorm section
 * both, esp and raspberry, are connected to a wifi
