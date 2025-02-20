@@ -1,5 +1,5 @@
 * [overview](overview)
 * [user interface](user-interface)
 * [backend](backend)
-* [protokol](protokol)
+* [protokol](protocol)
 * [cocktail database](cocktail-database)
