@@ -1,5 +1,6 @@
 * [overview](overview)
 * [user interface](user-interface)
+* [liquid dispenser](liquid-dispenser)
 * [backend](backend)
 * [protokol](protocol)
 * [cocktail database](cocktail-database)
