@@ -1,2 +1,2 @@
 * [Architecture](architecture)
-* [ADRs](adrs)
+* [ADRs](ADR ‐ Architecture Decision Records)
