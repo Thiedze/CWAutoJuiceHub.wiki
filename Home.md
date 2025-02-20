@@ -1,1 +1,1 @@
-Welcome to the CWAutoJuiceHub wiki!
+* [Architecture](architecture)
