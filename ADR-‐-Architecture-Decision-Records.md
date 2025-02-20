@@ -1,1 +1,1 @@
-* [stepper motor communication](https://github.com/Thiedze/CWAutoJuiceHub/wiki/stepper-motor-communication)
+* [stepper motor control](https://github.com/Thiedze/CWAutoJuiceHub/wiki/step-motor-control)
