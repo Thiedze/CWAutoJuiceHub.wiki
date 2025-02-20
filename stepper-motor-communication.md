@@ -1,4 +1,4 @@
-# {short title, representative of solved problem and found solution}
+# how we 
 
 ## Context and Problem Statement
 
