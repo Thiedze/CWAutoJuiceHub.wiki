@@ -1,7 +1,22 @@
+```mermaid
 ---
-title: Order example
+title: Cocktails
 ---
 erDiagram
-    CUSTOMER ||--o{ ORDER : places
-    ORDER ||--|{ LINE-ITEM : contains
-    CUSTOMER }|..|{ DELIVERY-ADDRESS : uses
+    RECIPE {
+        string id
+        string name
+    }
+   RECIPE |o -- o| RECIPE_INGREDIENT : has
+   RECIPE_INGREDIENT {
+        string recipe_id
+        string ingredient_id
+        uint quantity
+    }
+    INGREDIENT |o -- o| RECIPE_INGREDIENT : has
+    INGREDIENT {
+        string id
+        string name
+        enum type
+    }
+```
