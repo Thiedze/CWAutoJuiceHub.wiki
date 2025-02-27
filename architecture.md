@@ -7,8 +7,7 @@ graph TD;
     B -- No --> D[Check the code];
     D --> B;
     C --> E[End];
-
-
+```
 
 * [user interface](user-interface)
 * [liquid dispenser](liquid-dispenser)
