@@ -29,6 +29,8 @@ sequenceDiagram
     ESP32--)RP: Done
     deactivate RP
 
+    Note left of RP: Put bottle in bay x
+
     RP->>ESP32: Move bay x to 0 degress
     activate RP
     ESP32->>JH: Move bay x to 0 degress
