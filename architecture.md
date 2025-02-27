@@ -48,6 +48,22 @@ sequenceDiagram
     ESP32--)RP: Done
 ```
 
+## Default behavior
+```mermaid
+sequenceDiagram
+    actor Connoisseur
+    Connoisseur->>RP: Choose a cocktail
+    RP-->>Connoisseur: Request to add glass to juice hub
+    Connoisseur-->>JH: Add glass
+    JH->>RP: Glass initiaize
+    RP-->>Connoisseur: Shows picture that glass is added to the juice hub
+    Connoisseur->>RP: Click next step
+    RP->>JH: Pour liquids form bays to glass
+    JH->>RP: Finished
+    RP-->>Connoisseur: Add optional solid ingrediens
+    Connoisseur->>RP: Finish
+```
+
 
 
 # brainstorm section
