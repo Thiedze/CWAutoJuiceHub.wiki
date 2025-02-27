@@ -45,7 +45,7 @@ sequenceDiagram
 sequenceDiagram
     RP->>ESP32: Pour out 100ml from bay X
     ESP32->>JH: Pour out 100ml from bay X
-    ESP32-)RP: Done
+    ESP32--)RP: Done
 ```
 
 
