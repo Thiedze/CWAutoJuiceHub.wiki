@@ -1,14 +1,14 @@
-```mermaid
-graph LR;
-    A[Raspberry Pi] -- commands --> B;
-    B[esp32] -- controlls --> C((Juice Hub));
-```
-
 * [user interface](user-interface)
 * [liquid dispenser](liquid-dispenser)
 * [backend](backend)
 * [protokol](protocol)
 * [cocktail database](cocktail-database)
+
+```mermaid
+graph LR;
+    A[Raspberry Pi] -- commands --> B;
+    B[esp32] -- controlls --> C((Juice Hub));
+```
 
 # brainstorm section
 * both, esp and raspberry, are connected to a wifi
