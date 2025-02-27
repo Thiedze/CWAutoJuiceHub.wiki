@@ -1,7 +1,7 @@
 ```mermaid
 graph LR;
     A[Raspberry Pi] -- commands --> B;
-    B[esp32] -- controlls --> C[Juice Hub];
+    B[esp32] -- controlls --> C((Juice Hub));
 ```
 
 * [user interface](user-interface)
