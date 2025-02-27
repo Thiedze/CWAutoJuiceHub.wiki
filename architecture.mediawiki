@@ -7,25 +7,33 @@
 # general architecture
 
 Raspberry Pi -> RP
+
 esp32 -> ESP32
+
 Juice Hub -> JH
 
 ```mermaid
 graph LR;
     A[RP] -- commands --> B;
     B[esp32] -- controlls --> C((JH));
+
+    B[esp32] -- ack--> A[RP];
 ```
 
 ## Initialising a bay
 ```mermaid
-sequenceDiagram
+sequenceDiagram    
     RP->>ESP32: Move bay x to 30 degress
+    activate RP
     ESP32->>JH: Move bay x to 30 degress
-    ESP32-)RP: Done
+    ESP32--)RP: Done
+    deactivate RP
 
     RP->>ESP32: Move bay x to 0 degress
+    activate RP
     ESP32->>JH: Move bay x to 0 degress
-    ESP32-)RP: Done
+    ESP32--)RP: Done
+    deactivate RP
 ```
 
 ## Pour out from bay
