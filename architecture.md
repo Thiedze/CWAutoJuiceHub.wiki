@@ -58,10 +58,12 @@ sequenceDiagram
     JH->>RP: Glass initiaize
     RP-->>Connoisseur: Shows picture that glass is added to the juice hub
     Connoisseur->>RP: Click next step
-    RP->>JH: Pour liquids form bays to glass
+    loop From bays
+        RP-->JH: Pour liquids to glass
+    end
     JH->>RP: Finished
     RP-->>Connoisseur: Add optional solid ingrediens
-    Connoisseur->>RP: Finish
+    Connoisseur->>RP: Finish 
 ```
 
 
