@@ -2,13 +2,11 @@
 
 ```mermaid
 graph LR;
-    A[Start] --> B{Is it working?};
-    B -- Yes --> C[Great!];
-    B -- No --> D[Check the code];
-    D --> B;
-    C --> E[End];
+    A[Raspberry Pi] --> B[commands];
+    B -- esp32 --> C[controlls];
+    C -- Juice Hub --> E[End];
 ```
-
+https://github.com/Thiedze/CWAutoJuiceHub/wiki/_new
 * [user interface](user-interface)
 * [liquid dispenser](liquid-dispenser)
 * [backend](backend)
