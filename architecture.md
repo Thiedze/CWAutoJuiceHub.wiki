@@ -1,5 +1,12 @@
 ![cwautojuicehub_overview](https://github.com/user-attachments/assets/f2e4a719-2f1c-4934-8aae-5e3484963873)
 
+```mermaid
+graph TD;
+    A[Start] --> B{Is it working?};
+    B -- Yes --> C[Great!];
+    B -- No --> D[Check the code];
+    D --> B;
+    C --> E[End];
 
 * [user interface](user-interface)
 * [liquid dispenser](liquid-dispenser)
