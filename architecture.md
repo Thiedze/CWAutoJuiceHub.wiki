@@ -37,14 +37,6 @@ sequenceDiagram
     deactivate RP
 ```
 
-## Pour out from bay
-```mermaid
-sequenceDiagram
-    RP->>ESP32: Pour out 100ml from bay X
-    ESP32->>JH: Pour out 100ml from bay X
-    ESP32--)RP: Done
-```
-
 ## Default behavior
 ```mermaid
 sequenceDiagram
