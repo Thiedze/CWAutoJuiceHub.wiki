@@ -6,18 +6,37 @@
 
 # general architecture
 
-```mermaid
-graph LR;
-    A[Raspberry Pi] -- commands --> B;
-    B[esp32] -- controlls --> C((Juice Hub));
-```
+Raspberry Pi -> RP
+esp32 -> ESP32
+Juice Hub -> JH
 
 ```mermaid
-sequenceDiagram
-    Alice->>John: Hello John, how are you?
-    John-->>Alice: Great!
-    Alice-)John: See you later!
+graph LR;
+    A[RP] -- commands --> B;
+    B[esp32] -- controlls --> C((JH));
 ```
+
+## Initialising a bay
+```mermaid
+sequenceDiagram
+    RP->>ESP32: Move bay x to 30 degress
+    ESP32->>JH: Move bay x to 30 degress
+    ESP32-)RP: Done
+
+    RP->>ESP32: Move bay x to 0 degress
+    ESP32->>JH: Move bay x to 0 degress
+    ESP32-)RP: Done
+```
+
+## Pour out from bay
+```mermaid
+sequenceDiagram
+    RP->>ESP32: Pour out 100ml from bay X
+    ESP32->>JH: Pour out 100ml from bay X
+    ESP32-)RP: Done
+```
+
+
 
 # brainstorm section
 * both, esp and raspberry, are connected to a wifi
