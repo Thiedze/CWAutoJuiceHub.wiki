@@ -1,6 +1,6 @@
 ![cwautojuicehub_overview](https://github.com/user-attachments/assets/f2e4a719-2f1c-4934-8aae-5e3484963873)
 
-* [overview](overview)
+
 * [user interface](user-interface)
 * [liquid dispenser](liquid-dispenser)
 * [backend](backend)
