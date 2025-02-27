@@ -6,6 +6,7 @@ erDiagram
     RECIPE {
         string id
         string name
+        string base64Image
     }
    RECIPE |o -- o| RECIPE_INGREDIENT : has
    RECIPE_INGREDIENT {
@@ -17,6 +18,7 @@ erDiagram
     INGREDIENT {
         string id
         string name
+        string base64Image
         enum type
     }
 ```
