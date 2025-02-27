@@ -1,7 +1,7 @@
 ![cwautojuicehub_overview](https://github.com/user-attachments/assets/f2e4a719-2f1c-4934-8aae-5e3484963873)
 
 ```mermaid
-graph TD;
+graph LR;
     A[Start] --> B{Is it working?};
     B -- Yes --> C[Great!];
     B -- No --> D[Check the code];
