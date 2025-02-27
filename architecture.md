@@ -12,6 +12,13 @@ graph LR;
     B[esp32] -- controlls --> C((Juice Hub));
 ```
 
+```mermaid
+sequenceDiagram
+    Alice->>John: Hello John, how are you?
+    John-->>Alice: Great!
+    Alice-)John: See you later!
+```
+
 # brainstorm section
 * both, esp and raspberry, are connected to a wifi
 * they communicate over MQTT
