@@ -4,6 +4,8 @@
 * [protokol](protocol)
 * [cocktail database](cocktail-database)
 
+# general architecture
+
 ```mermaid
 graph LR;
     A[Raspberry Pi] -- commands --> B;
