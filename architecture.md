@@ -1,11 +1,9 @@
-![cwautojuicehub_overview](https://github.com/user-attachments/assets/f2e4a719-2f1c-4934-8aae-5e3484963873)
-
 ```mermaid
 graph LR;
     A[Raspberry Pi] -- commands --> B;
     B[esp32] -- controlls --> C[Juice Hub];
 ```
-https://github.com/Thiedze/CWAutoJuiceHub/wiki/_new
+
 * [user interface](user-interface)
 * [liquid dispenser](liquid-dispenser)
 * [backend](backend)
