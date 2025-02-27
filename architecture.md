@@ -8,8 +8,6 @@
 
 Raspberry Pi -> RP
 
-esp32 -> ESP32
-
 Juice Hub -> JH
 
 ```mermaid
@@ -24,19 +22,18 @@ graph LR;
 ```mermaid
 sequenceDiagram
     actor Connoisseur
-    RP->>ESP32: Move bay x to 30 degress
+    Connoisseur->>RP: Choose a liquid
+    RP->>JH: Move bay x to 30 degress
     activate RP
-    ESP32->>JH: Move bay x to 30 degress
-    ESP32--)RP: Done
+    JH--)RP: Done
     deactivate RP
 
     Connoisseur-->>JH: Insert bottle to bay x
     Connoisseur->>RP: Confirm insertion
 
-    RP->>ESP32: Move bay x to 0 degress
+    RP->>JH: Move bay x to 0 degress
     activate RP
-    ESP32->>JH: Move bay x to 0 degress
-    ESP32--)RP: Done
+    JH--)RP: Done
     deactivate RP
 ```
 
