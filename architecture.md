@@ -2,9 +2,9 @@
 
 ```mermaid
 graph LR;
-    A[Raspberry Pi] --> B[commands];
-    B -- esp32 --> C[controlls];
-    C -- Juice Hub --> E[End];
+    A[Raspberry Pi] --> B[esp32];
+    B -- commands --> C[Raspberry Pi];
+    C -- controlls --> E[Juice Hub];
 ```
 https://github.com/Thiedze/CWAutoJuiceHub/wiki/_new
 * [user interface](user-interface)
