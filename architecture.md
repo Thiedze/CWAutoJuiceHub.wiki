@@ -22,14 +22,16 @@ graph LR;
 
 ## Initialising a bay
 ```mermaid
-sequenceDiagram    
+sequenceDiagram
+    actor Connoisseur
     RP->>ESP32: Move bay x to 30 degress
     activate RP
     ESP32->>JH: Move bay x to 30 degress
     ESP32--)RP: Done
     deactivate RP
 
-    RP-->>JH: Insert bottle to bay x
+    Connoisseur-->>JH: Insert bottle to bay x
+    Connoisseur->>RP: Confirm insertion
 
     RP->>ESP32: Move bay x to 0 degress
     activate RP
