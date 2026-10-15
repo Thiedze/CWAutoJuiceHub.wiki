@@ -4,6 +4,21 @@ one liquid dispenser has:
 * one stepper motor
 * one led
 
-a quater of the juicer hub has: 
+a quarter of the juicer hub has: 
 * three liquid dispenser
 * an input and output connection
+
+## as built
+
+* 12 dispensers (bays), numbered 1 to 12.
+* The motor tilts the bay up to 30 degrees to insert a bottle, and turns the other way to open the dispenser for pouring.
+* The LED is on while the bay is pouring or tilted.
+* All 12 bay drivers share one STEP and one DIR line; see [shared bay step lines](shared-bay-step-lines). So only one bay moves at a time.
+* The glass stands on a scale on a lift (the 13th motor). Pours stop by weight; see [pour stop by weight](pour-stop-by-weight).
+
+Pins and calibration: [docs/hardware.md](https://github.com/Thiedze/CWAutoJuiceHub/blob/main/docs/hardware.md).
+
+## open questions
+
+* Real dispenser mechanics: how many steps open the valve (`POUR_OPEN_STEPS`)?
+* Wiring of the 74HC595 chain still has to be confirmed.
