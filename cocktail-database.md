@@ -35,7 +35,7 @@ erDiagram
 * `INGREDIENT.g_per_ml` is the density, so the scale weight can be turned into ml. See [pour stop by weight](pour-stop-by-weight).
 * `RECIPE_INGREDIENT.quantity` is ml for liquids and pieces for solids. `position` is the order of the steps.
 * A recipe "with alcohol" is one with at least one `ALCOHOLIC` ingredient; there is no extra flag.
-* `BAY` (1 to 12) says what each bay holds and roughly how much is left. Every pour subtracts what the scale measured.
+* `BAY` (1 to 12) says what each bay holds and roughly how much is left. Every pour subtracts what was poured.
 * A recipe can only be made when every liquid is in a bay with enough left.
 
 Implementation: `backend/cwjh/models.py`. A fresh database gets a few sample recipes from `backend/cwjh/seed.py`.

@@ -1,5 +1,7 @@
 # How we control our step motors
 
+**Superseded** by [Nano motor controller](nano-motor-controller).
+
 ## Context and Problem Statement
 
 We have to control 13 step motors. 12 for each liquid dispenser unit and one for the scale lift. The problem is that we have to deal with 2 pins for each step motor (In total 26).

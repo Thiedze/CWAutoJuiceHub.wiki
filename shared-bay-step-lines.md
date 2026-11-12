@@ -1,8 +1,8 @@
-# How the 13 motors fit on the ESP32 pins
+# How the 13 motors share their pins
 
 ## Context and Problem Statement
 
-[step motor control](step-motor-control) counts 26 pins for 13 motors. An ESP32 DevKit only has about 21 GPIOs that are safe as outputs, and the scale (2 pins) and 12 bay LEDs need more.
+13 motors need 26 pins for STEP and DIR, plus ENABLE, the scale and 12 bay LEDs. The [Nano motor controller](nano-motor-controller) has far fewer pins.
 
 ## Considered Options
 
@@ -11,11 +11,11 @@
 
 ## Decision Outcome
 
-Chosen option: "Shared STEP and DIR". The 12 ENABLE lines and 12 LEDs run through 4x 74HC595 (3 GPIOs). The lift has its own STEP, DIR and ENABLE. With the HX711, that is 10 GPIOs in total.
+Chosen option: "Shared STEP and DIR". STEP, DIR and the ENABLE lines run through an SX1509 I/O expander on the Nano's I2C bus (2 pins). Bay 1: STEP = I/O 1, DIR = I/O 2, ENABLE = I/O 3.
 
 ## Consequences
 
-* Only one bay can move at a time. The hub answers `busy` to anything else.
-* A bay that is tilted for bottle insertion must go back to 0 before another bay can move.
-* Pin map: [docs/hardware.md](https://github.com/Thiedze/CWAutoJuiceHub/blob/main/docs/hardware.md).
-* **Still to confirm against the real wiring.**
+* Only one bay can move at a time. The Nano answers `busy` to anything else.
+* A bay that is tilted keeps its driver on, so it would follow the shared STEP line: it must go back to 0 before another bay can move.
+* STEP over I2C limits the step rate to about 320 steps per second.
+* Wiring: [docs/hardware.md](https://github.com/Thiedze/CWAutoJuiceHub/blob/main/docs/hardware.md). Bay 1 is wired and tested; LEDs and more bays (a second SX1509 if 16 I/Os are not enough) come later.

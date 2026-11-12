@@ -1,5 +1,7 @@
 # How a pour knows when to stop
 
+**Superseded** by [Nano motor controller](nano-motor-controller): there is no scale yet, so a pour is timed with a calibrated flow. When the scale is fitted, the stop by weight below will run on the Pi instead of the ESP32.
+
 ## Context and Problem Statement
 
 Each bay pours until the glass has the amount the recipe asks for. How does the machine know it is there?

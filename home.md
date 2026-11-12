@@ -1,8 +1,8 @@
 # CWAutoJuiceHub
 
 An automatic cocktail and juice machine. A Raspberry Pi runs the touch UI, the cocktail
-database and the logic. An ESP32 drives 12 liquid dispensers and a glass lift, and stops
-each pour by weight using a scale. Both talk MQTT.
+database and all the logic. An Arduino Nano, plugged into the Pi over USB, moves the
+stepper motors of the liquid dispensers when the Pi tells it to.
 
 * [getting started](getting-started): run it, with or without hardware
 * [architecture](architecture)
@@ -15,5 +15,5 @@ each pour by weight using a scale. Both talk MQTT.
 
 The detailed specs live in the repository, next to the code, so they stay in sync with it:
 
-* [docs/protocol.md](https://github.com/Thiedze/CWAutoJuiceHub/blob/main/docs/protocol.md): the MQTT contract
-* [docs/hardware.md](https://github.com/Thiedze/CWAutoJuiceHub/blob/main/docs/hardware.md): pins, wiring, calibration, network
+* [docs/protocol.md](https://github.com/Thiedze/CWAutoJuiceHub/blob/main/docs/protocol.md): the serial protocol between the Pi and the Nano
+* [docs/hardware.md](https://github.com/Thiedze/CWAutoJuiceHub/blob/main/docs/hardware.md): wiring, firmware, calibration

@@ -12,14 +12,13 @@ Juice Hub -> JH
 
 ```mermaid
 graph LR;
-    A[RP] -- commands --> B;
-    B[esp32] -- controls --> C((JH));
-
-    B[esp32] -- ack, progress, state --> A[RP];
+    A[RP] -- "USB serial: G, S, Q, V" --> B;
+    B[Nano] -- controls --> C((JH));
+    B[Nano] -- "OK, ERR, STATE" --> A[RP];
 ```
 
-* **RP:** MQTT broker, [backend](backend), [cocktail database](cocktail-database), [user interface](user-interface).
-* **esp32:** 12 bay motors, the lift motor, the scale. It decides when a pour is done ([pour stop by weight](pour-stop-by-weight)).
+* **RP:** [backend](backend) with all machine logic, [cocktail database](cocktail-database), [user interface](user-interface).
+* **Nano:** moves the bay motors to the positions the RP asks for, through an SX1509 and DRV8825 drivers. Nothing else ([Nano motor controller](nano-motor-controller)).
 * Messages: [protocol](protocol).
 
 ## Initialising a bay
@@ -50,36 +49,28 @@ sequenceDiagram
     RP-->>Connoisseur: Request to add glass to juice hub
     Connoisseur-->>JH: Add glass
     Connoisseur->>RP: Click next step
-    RP->>JH: Glass init
-    JH->>RP: Done (glass on the scale, scale tared)
+    RP->>RP: Glass init (later: lift up, tare the scale)
     loop Steps of the recipe
         alt liquid
-            RP->>JH: Pour x ml from bay y
-            JH--)RP: Progress (grams)
-            JH->>RP: Done, poured ml
+            RP->>JH: Open bay y
+            JH->>RP: Done
+            RP->>RP: Wait x ml / flow (later: until the scale has the weight)
+            RP->>JH: Close bay y
+            JH->>RP: Done
         else solid
             RP-->>Connoisseur: Add ice / fruit / ...
             Connoisseur->>RP: Next
         end
     end
-    RP->>JH: Glass release
-    JH->>RP: Done
+    RP->>RP: Glass release (later: lift down)
     RP-->>Connoisseur: Enjoy, take the glass
     Connoisseur->>RP: Finish
 ```
 
 Solid ingredients are steps in the recipe in their own place (ice often comes first), not only at the end.
 
-# brainstorm section
-* both, esp and raspberry, are connected to a wifi
-* they communicate over MQTT
- * the pi is the main broker
-* if there is no wifi available, the raspberry pi opens a wifi hotspot and the esp connect to it
-* the raspberry pi pulls the current state and informations from the esp
-* the raspberry pi sends control commands to the esp
-* the esp controls the stepper motors
-
 # status
 
-* Done: protocol, backend with simulator and tests, touch UI, ESP32 firmware.
-* Not tested on real hardware yet. Open: wiring of the shift registers, dispenser mechanics, calibration.
+* Done: serial protocol, Nano firmware, backend with a simulated Nano and tests, touch UI.
+* Tested on real hardware: one bay (Nano, SX1509, DRV8825) tilts for filling and does a timed pour, abort included. It homes on its microswitch at rest after every connect.
+* Open: calibration (steps per degree, pour direction and flow), the other bays and the LEDs, lift and scale.
